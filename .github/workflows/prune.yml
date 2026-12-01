@@ -1,0 +1,53 @@
+# Deletes old engines with their tags after each one is published. It keeps
+# the 5 newest, and any older engine that clairbrowser/clair's main or one of
+# its open pull requests still needs.
+#
+# The logic is clairbrowser/clair's scripts/prune-engines.sh, run from a
+# checkout of its main. That script reads a pull request's commit and never
+# runs it, so the only code this workflow runs is main's. Its token can write
+# only to this repository.
+name: Prune
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print what would be deleted, and delete nothing"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prune
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    name: Delete old engines
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out clairbrowser/clair's main
+        uses: actions/checkout@v7
+        with:
+          repository: clairbrowser/clair
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Delete old engines
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: clairbrowser/clair
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(--keep 5 --engine-repo clairbrowser/engine)
+          if [[ "$DRY_RUN" == true ]]; then
+            args+=(--dry-run)
+          fi
+          ./scripts/prune-engines.sh "${args[@]}"
