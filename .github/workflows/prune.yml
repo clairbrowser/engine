@@ -1,5 +1,5 @@
 # Deletes old engines with their tags after each one is published. It keeps
-# the 5 newest, and any older engine that clairbrowser/clair's main or one of
+# the 20 newest, and any older engine that clairbrowser/clair's main or one of
 # its open pull requests still needs.
 #
 # The logic is clairbrowser/clair's scripts/prune-engines.sh, run from a
@@ -46,7 +46,7 @@ jobs:
           GH_REPO: clairbrowser/clair
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          args=(--keep 5 --engine-repo clairbrowser/engine)
+          args=(--keep 20 --engine-repo clairbrowser/engine)
           if [[ "$DRY_RUN" == true ]]; then
             args+=(--dry-run)
           fi

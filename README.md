@@ -18,6 +18,6 @@ Every engine is built from [clairbrowser/clair](https://github.com/clairbrowser/
 
 ## Old engines are deleted
 
-After each engine is published, [`prune.yml`](.github/workflows/prune.yml) deletes old ones with their tags. It keeps the 5 newest, and any older engine that `clairbrowser/clair`'s `main` or one of its open pull requests still needs. A deleted engine can be built again from its branch.
+After each engine is published, [`prune.yml`](.github/workflows/prune.yml) deletes old ones with their tags. It keeps the 20 newest, and any older engine that `clairbrowser/clair`'s `main` or one of its open pull requests still needs. A deleted engine can be built again from its branch.
 
 Issues and pull requests belong in [clairbrowser/clair](https://github.com/clairbrowser/clair).
