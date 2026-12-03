@@ -2,7 +2,7 @@
 # the 20 newest, and any older engine that clairbrowser/clair's main or one of
 # its open pull requests still needs.
 #
-# The logic is clairbrowser/clair's scripts/prune-engines.sh, run from a
+# The logic is clairbrowser/clair's scripts/engine/prune-engines.sh, run from a
 # checkout of its main. That script reads a pull request's commit and never
 # runs it, so the only code this workflow runs is main's. Its token can write
 # only to this repository.
@@ -50,4 +50,4 @@ jobs:
           if [[ "$DRY_RUN" == true ]]; then
             args+=(--dry-run)
           fi
-          ./scripts/prune-engines.sh "${args[@]}"
+          ./scripts/engine/prune-engines.sh "${args[@]}"
