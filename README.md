@@ -6,7 +6,7 @@ This repository holds the prebuilt engines of [Clair](https://github.com/clairbr
 
 ## What a release holds
 
-Each engine is a prerelease named `chromium-engine-<key>`. The key is a hash of the engine's inputs, worked out by [`scripts/engine-key.sh`](https://github.com/clairbrowser/clair/blob/main/scripts/engine-key.sh) in `clairbrowser/clair`. A release has three files:
+Each engine is a prerelease named `chromium-engine-<key>`. The key is a hash of the engine's inputs, worked out by [`scripts/engine/engine-key.sh`](https://github.com/clairbrowser/clair/blob/main/scripts/engine/engine-key.sh) in `clairbrowser/clair`. A release has three files:
 
 - `Clair-Chromium-Engine-<key>-arm64.zip`: the app bundle, for Apple Silicon.
 - `Clair-Chromium-Engine-<key>-arm64.zip.sha256`: its SHA-256.
