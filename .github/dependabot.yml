@@ -1,0 +1,17 @@
+# Weekly dependency updates. Minor and patch updates arrive as one pull request
+# per ecosystem; each major update gets its own. Titles follow Conventional
+# Commits: "ci(deps): ..." for actions.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
