@@ -14,7 +14,9 @@ Each engine is a prerelease named `chromium-engine-<key>`. The key is a hash of 
 
 ## Source and licenses
 
-Every engine is built from [clairbrowser/clair](https://github.com/clairbrowser/clair), at the commit its `engine.json` names. That repository holds the source, the build instructions (`docs/building.md`), and the licenses of Clair and of the projects it builds on (`LICENSE`, `CREDITS.md` and `licenses/`). The tags here point at this repository's own branch, not at an engine's source.
+Every engine is built from [clairbrowser/clair](https://github.com/clairbrowser/clair), at the commit its `engine.json` names. That repository holds the source and the build instructions (`docs/building.md`). The tags here point at this repository's own branch, not at an engine's source.
+
+This repository holds the licenses of Clair ([`LICENSE`](LICENSE)), Chromium ([`LICENSE.chromium`](LICENSE.chromium)) and ungoogled-chromium ([`LICENSE.ungoogled_chromium`](LICENSE.ungoogled_chromium)).
 
 ## Old engines are deleted
 
